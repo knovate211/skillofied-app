@@ -4,6 +4,11 @@ import CertificateA from './CertificateA';
 import styles from './CertificateSection.module.css';
 import { getCertificatesApi, type CertificateRecord } from '../../api';
 
+// "knovate.com/verify" — the address printed beside the QR code.
+const verifyLabel = (url: string) => {
+  try { const u = new URL(url); return `${u.host.replace(/^www\./, '')}/verify`; } catch { return 'knovate.com/verify'; }
+};
+
 const CertificateSection: React.FC = () => {
   const [certificates, setCertificates] = useState<CertificateRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -75,7 +80,7 @@ const CertificateSection: React.FC = () => {
             <div key={cert.credentialId} className={styles.certCard}>
               <button type="button" className={styles.certThumb} onClick={() => setViewing(cert)} aria-label={`Open certificate for ${cert.title}`}>
                 <CertificateA holderName={cert.holderName || 'Knovate learner'} title={cert.title}
-                  scorePercent={cert.scorePercent} issuedAt={cert.issuedAt} credentialId={cert.credentialId} revoked={cert.revoked} kind={cert.source === 'course' ? 'course' : 'exam'} />
+                  scorePercent={cert.scorePercent} issuedAt={cert.issuedAt} credentialId={cert.credentialId} verifyUrl={cert.verifyUrl} verifyLabel={verifyLabel(cert.verifyUrl)} revoked={cert.revoked} kind={cert.source === 'course' ? 'course' : 'exam'} />
               </button>
               <div className={styles.certContent}>
                 <div className={styles.certActions}>
@@ -119,7 +124,7 @@ const CertificateSection: React.FC = () => {
             </div>
             <div className="knv-print-root">
               <CertificateA holderName={viewing.holderName || 'Knovate learner'} title={viewing.title}
-                scorePercent={viewing.scorePercent} issuedAt={viewing.issuedAt} credentialId={viewing.credentialId} revoked={viewing.revoked} kind={viewing.source === 'course' ? 'course' : 'exam'} />
+                scorePercent={viewing.scorePercent} issuedAt={viewing.issuedAt} credentialId={viewing.credentialId} verifyUrl={viewing.verifyUrl} verifyLabel={verifyLabel(viewing.verifyUrl)} revoked={viewing.revoked} kind={viewing.source === 'course' ? 'course' : 'exam'} />
             </div>
           </div>
         </div>,
