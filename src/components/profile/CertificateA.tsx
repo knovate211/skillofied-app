@@ -177,20 +177,12 @@ const CertificateA: React.FC<CertificateAProps> = ({
             <div style={{ flexGrow: 1 }} />
 
             <div style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', alignItems: 'end', gap: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14, textAlign: 'left' }}>
-                <div style={{ padding: 6, background: '#fff', border: '1px solid #e0cba8', borderRadius: 8, lineHeight: 0 }}>
-                  <svg width="92" height="92" viewBox={`-1 -1 ${qr.n + 2} ${qr.n + 2}`} shapeRendering="crispEdges" role="img" aria-label={`QR code for ${verifyLabel}`}>
-                    <rect x="-1" y="-1" width={qr.n + 2} height={qr.n + 2} fill="#fff" />
-                    <path d={qr.d} fill={INK} />
-                  </svg>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                  <div style={{ fontSize: 11, color: MUTED, letterSpacing: '.08em' }}>SCAN TO VERIFY</div>
-                  <div style={{ fontFamily: MONO, fontSize: 15, fontWeight: 600, letterSpacing: '.05em' }}>{credentialId}</div>
-                  <div style={{ fontSize: 11, color: '#8a5a12', fontWeight: 600 }}>{verifyLabel}</div>
-                </div>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, textAlign: 'left' }}>
+                <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 22 }}>Knovate</div>
+                <div style={{ width: 200, height: 1, background: INK }} />
+                <div style={{ fontSize: 13, fontWeight: 600 }}>Knovate Certification Board</div>
+                <div style={{ fontSize: 12, color: MUTED }}>Issued digitally by Knovate</div>
               </div>
-
               <div style={{ display: 'flex', justifyContent: 'center' }}>
                 <svg width="122" height="122" viewBox="0 0 128 128" role="img" aria-label="Knovate seal">
                   <polygon points="64,4 116,34 116,94 64,124 12,94 12,34" fill="#fffdf9" stroke={GOLD} strokeWidth="4" />
@@ -202,11 +194,18 @@ const CertificateA: React.FC<CertificateAProps> = ({
                 </svg>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6, textAlign: 'right' }}>
-                <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 22 }}>Knovate</div>
-                <div style={{ width: 200, height: 1, background: INK }} />
-                <div style={{ fontSize: 13, fontWeight: 600 }}>Knovate Certification Board</div>
-                <div style={{ fontSize: 12, color: MUTED }}>Issued digitally by Knovate</div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 14, textAlign: 'right' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 3 }}>
+                  <div style={{ fontSize: 11, color: MUTED, letterSpacing: '.08em' }}>SCAN TO VERIFY</div>
+                  <div style={{ fontFamily: MONO, fontSize: 15, fontWeight: 600, letterSpacing: '.05em' }}>{credentialId}</div>
+                  <div style={{ fontSize: 11, color: '#8a5a12', fontWeight: 600 }}>{verifyLabel}</div>
+                </div>
+                <div style={{ padding: 6, background: '#fff', border: '1px solid #e0cba8', borderRadius: 8, lineHeight: 0 }}>
+                  <svg width="92" height="92" viewBox={`-1 -1 ${qr.n + 2} ${qr.n + 2}`} shapeRendering="crispEdges" role="img" aria-label={`QR code for ${verifyLabel}`}>
+                    <rect x="-1" y="-1" width={qr.n + 2} height={qr.n + 2} fill="#fff" />
+                    <path d={qr.d} fill={INK} />
+                  </svg>
+                </div>
               </div>
             </div>
             <div style={{ marginTop: 20, fontSize: 12, fontStyle: 'italic', color: SOFT }}>
